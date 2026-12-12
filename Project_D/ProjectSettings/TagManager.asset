@@ -10,10 +10,10 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Ground
   - Water
   - UI
-  - 
+  - Bridge
   - 
   - 
   - 
@@ -42,6 +42,18 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Low
+    uniqueID: 1075320585
+    locked: 0
+  - name: Base
+    uniqueID: 9452309
+    locked: 0
+  - name: Player
+    uniqueID: 4269001601
+    locked: 0
+  - name: High
+    uniqueID: 1890531241
     locked: 0
   m_RenderingLayers:
   - Default
