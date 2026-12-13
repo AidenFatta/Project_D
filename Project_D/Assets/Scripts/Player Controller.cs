@@ -13,9 +13,16 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
     }
 
-    public void OnMove(InputValue value)
+    public void OnMove(InputAction.CallbackContext context)
     {
-        moveInput = value.Get<Vector2>();
+        if (context.performed)
+        {
+            moveInput = context.ReadValue<Vector2>();
+        }
+        if (context.canceled)
+        {
+            moveInput = Vector2.zero;
+        }
     }
 
     // Update is called once per frame

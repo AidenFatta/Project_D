@@ -6,6 +6,7 @@ TagManager:
   tags:
   - MainMenuPanel
   - CreditPanel
+  - UICanvas
   layers:
   - Default
   - TransparentFX
