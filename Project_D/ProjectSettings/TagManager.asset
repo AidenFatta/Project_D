@@ -7,6 +7,8 @@ TagManager:
   - MainMenuPanel
   - CreditPanel
   - UICanvas
+  - PauseMenuPanel
+  - BattlePanel
   layers:
   - Default
   - TransparentFX

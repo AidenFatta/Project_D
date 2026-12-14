@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,16 +6,19 @@ public class InteractionDetector : MonoBehaviour
 {
     private IInteractable interactableHere = null;
     public GameObject interactionIcon;
+    public event Action leftInteractionZone;
+    private PlayerController playerController; 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        playerController = FindAnyObjectByType<PlayerController>();
         interactionIcon.SetActive(false);
     }
 
     public void OnInteract(InputAction.CallbackContext context)
     {
-        if (context.performed)
+        if (context.performed && !playerController.isPaused && !playerController.isFighting)
         {
             interactableHere?.Interact();
         }
@@ -34,6 +38,7 @@ public class InteractionDetector : MonoBehaviour
         {
             interactableHere = null;
             interactionIcon.SetActive(false);
+            leftInteractionZone?.Invoke();
         }
     }
 }

@@ -336,6 +336,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4299f71f9cfcf9d43aa9c86fc5ad882a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuManager
+  battleText: {fileID: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -2394,7 +2395,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Lead Programmer: \t                  Aiden Fatta\n\nProject Manager:                               Aiden Fatta\n\nSprite and Tile Design:                       ArMM1998"
+  m_text: "Lead Programmer: \t                  Aiden Fatta\n\nProject Manager:                               Aiden Fatta\n\nUI Designer:                                      Aiden Fatta\n\nSprite and Tile Design:                       ArMM1998"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

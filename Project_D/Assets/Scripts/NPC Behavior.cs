@@ -11,6 +11,44 @@ public class NPCBehavior : MonoBehaviour, IInteractable
     private int dialogueIndex;
     private bool isTyping, isDialogueActive;
 
+    private bool isPaused = false;
+    private PlayerController playerController;
+    private InteractionDetector interactionDetector;
+
+    private void Awake()
+    {
+        playerController = UnityEngine.Object.FindAnyObjectByType<PlayerController>();
+        interactionDetector = UnityEngine.Object.FindAnyObjectByType<InteractionDetector>();
+    }
+
+    private void OnEnable()
+    {
+        playerController.onPause += TogglePause;
+        interactionDetector.leftInteractionZone += EndDialogue;
+    }
+
+    private void OnDisable()
+    {
+        playerController.onPause -= TogglePause;
+        interactionDetector.leftInteractionZone -= EndDialogue;
+    }
+
+    private void TogglePause()
+    {
+        if(isPaused)
+        {
+            isPaused = false;
+            if (isDialogueActive) dialogueBox.SetActive(true);       
+            Time.timeScale = 1f;
+        }
+        else
+        {
+            isPaused = true;
+            dialogueBox.SetActive(false);
+            Time.timeScale = 0f;
+        }
+    }
+
     public bool canInteract()
     {
         return !isDialogueActive;
